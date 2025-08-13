@@ -1,0 +1,30 @@
+# StudyMate with Hugging Face Integration
+# Core dependencies for AI-powered PDF Q&A
+
+# Streamlit for web interface
+streamlit>=1.28.0
+
+# PDF processing
+PyMuPDF>=1.23.0
+
+# Hugging Face ecosystem
+transformers>=4.35.0
+torch>=2.0.0
+tokenizers>=0.14.0
+
+# Sentence transformers for embeddings
+sentence-transformers>=2.2.2
+
+# Vector search
+faiss-cpu>=1.7.4
+
+# Environment and utilities
+python-dotenv>=1.0.0
+numpy>=1.24.0
+
+# Optional: GPU support (uncomment if you have CUDA)
+# torch>=2.0.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+
+# Optional: Better models (uncomment for more powerful models)
+# accelerate>=0.24.0
+# bitsandbytes>=0.41.0
