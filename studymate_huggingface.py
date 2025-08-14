@@ -318,33 +318,76 @@ class HuggingFaceStudyMate:
 
         # Handle comparison questions
         elif any(phrase in question_lower for phrase in ['difference between', 'how is', 'different']):
-            # Extract terms being compared
+            # Extract terms being compared with better parsing
             terms = []
             if 'difference between' in question_lower:
                 after_diff = question_lower.split('difference between')[1].strip().rstrip('?')
-                terms = [t.strip() for t in after_diff.replace(' and ', '|').split('|')]
+                # Handle various formats: "X and Y", "X and Y listening", etc.
+                if ' and ' in after_diff:
+                    parts = after_diff.split(' and ')
+                    term1 = parts[0].strip()
+                    term2 = parts[1].strip()
+
+                    # Clean up terms - remove "listening" if it's at the end
+                    if term1.endswith(' listening'):
+                        term1 = term1.replace(' listening', '').strip()
+                    if term2.endswith(' listening'):
+                        term2 = term2.replace(' listening', '').strip()
+
+                    terms = [term1, term2]
+
             elif 'how is' in question_lower and 'different' in question_lower:
                 # Extract terms from "how is X different from Y"
                 parts = question_lower.replace('how is', '').replace('different from', '|').strip().rstrip('?')
                 terms = [t.strip() for t in parts.split('|')]
 
+            print(f"DEBUG: Extracted terms for comparison: {terms}")  # Debug output
+
             # Find definitions of both terms for comparison
             definitions = []
+            term_found = {}
+
             for chunk in relevant_chunks:
                 text = chunk.text
                 sentences = text.split('.')
 
                 for sentence in sentences:
                     sentence_clean = sentence.strip()
+
+                    # Look for each term specifically
                     for term in terms:
-                        if (term.lower() in sentence_clean.lower() and
-                            ':' in sentence_clean and
-                            len(sentence_clean) > 20):
-                            definitions.append(f"**📍 From {chunk.document_name} (Page {chunk.page_number}):**\n{sentence_clean}.")
-                            break
-                    if len(definitions) >= 2:
+                        if term not in term_found:  # Only if we haven't found this term yet
+                            # Look for definition patterns
+                            term_patterns = [
+                                f"{term} listening:",
+                                f"{term.title()} listening:",
+                                f"{term.upper()} LISTENING:",
+                                f"{term} listening is",
+                                f"{term.title()} listening is"
+                            ]
+
+                            for pattern in term_patterns:
+                                if pattern.lower() in sentence_clean.lower():
+                                    # Found a definition for this term
+                                    definition_text = sentence_clean
+
+                                    # Get the next sentence too if it continues the definition
+                                    sentence_idx = sentences.index(sentence)
+                                    if sentence_idx + 1 < len(sentences):
+                                        next_sentence = sentences[sentence_idx + 1].strip()
+                                        if (next_sentence and len(next_sentence) > 10 and
+                                            (next_sentence[0].islower() or
+                                             any(word in next_sentence.lower() for word in ['it', 'this', 'the', 'they']))):
+                                            definition_text += ". " + next_sentence
+
+                                    definitions.append(f"**📍 From {chunk.document_name} (Page {chunk.page_number}):**\n{definition_text}.")
+                                    term_found[term] = True
+                                    break
+
+                    # Stop if we found definitions for both terms
+                    if len(term_found) >= 2:
                         break
-                if len(definitions) >= 2:
+                if len(term_found) >= 2:
                     break
 
             if definitions:

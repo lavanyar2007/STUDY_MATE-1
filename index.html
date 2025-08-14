@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate AI - Intelligent Study Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-graduation-cap"></i> StudyMate</h3>
+            </div>
+            
+            <!-- File Upload Section -->
+            <div class="upload-section">
+                <div class="upload-header">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Drag and drop your PDF files here</span>
+                    <i class="fas fa-info-circle" title="Limit 200MB per file • PDF"></i>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag and drop files here</p>
+                        <span class="upload-limit">Limit 200MB per file • PDF</span>
+                        <button class="browse-btn" id="browseBtn">Browse files</button>
+                        <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uploaded Files -->
+            <div class="uploaded-files">
+                <div class="section-header">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Uploaded Files</span>
+                </div>
+                <div class="file-list" id="fileList">
+                    <!-- Files will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Process Button -->
+            <button class="process-btn" id="processBtn" disabled>
+                <i class="fas fa-cog"></i>
+                PROCESS DOCUMENTS
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-icon">🎓</div>
+                    <h1>StudyMate AI</h1>
+                    <p class="hero-subtitle">Intelligent Study Assistant Powered by AI</p>
+                    <div class="hero-features">
+                        <span><i class="fas fa-file-pdf"></i> Upload PDFs</span>
+                        <span><i class="fas fa-question-circle"></i> Ask Questions</span>
+                        <span><i class="fas fa-bolt"></i> Get Instant AI Answers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="features-grid">
+                <div class="feature-card processing-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Smart Document Processing</h3>
+                    <p>Upload PDFs and our AI will intelligently extract and index your content for instant search and retrieval.</p>
+                </div>
+                
+                <div class="feature-card answers-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Answers</h3>
+                    <p>Ask questions in natural language and get precise answers extracted directly from your study materials.</p>
+                </div>
+                
+                <div class="feature-card search-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Search</h3>
+                    <p>Find specific information instantly with our advanced semantic search powered by AI embeddings.</p>
+                </div>
+            </div>
+
+            <!-- Question Section -->
+            <div class="question-section" id="questionSection" style="display: none;">
+                <div class="question-header">
+                    <div class="question-icon">🎯</div>
+                    <h2>Ask Your Question</h2>
+                    <p>Type your question below and get instant, accurate answers from your uploaded documents</p>
+                </div>
+                
+                <div class="question-input-area">
+                    <textarea 
+                        id="questionInput" 
+                        placeholder="Type question here..."
+                        rows="4"
+                    ></textarea>
+                    <button class="answer-btn" id="answerBtn">
+                        <i class="fas fa-magic"></i>
+                        GET AI-POWERED ANSWER
+                    </button>
+                </div>
+            </div>
+
+            <!-- Answer Section -->
+            <div class="answer-section" id="answerSection" style="display: none;">
+                <div class="answer-content">
+                    <h3><i class="fas fa-lightbulb"></i> Answer</h3>
+                    <div class="answer-text" id="answerText"></div>
+                    
+                    <div class="sources-section">
+                        <h4><i class="fas fa-book"></i> Referenced Sources</h4>
+                        <div class="sources-list" id="sourcesList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>Powered by AI • Built with ❤️ • Made with Modern Web Technologies</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
